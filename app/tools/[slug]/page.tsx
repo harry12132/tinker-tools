@@ -42,7 +42,7 @@ return <main className="site-shell tool-shell">
 <ToolCalculator tool={tool}/>
 <article className="tool-copy-section"><h2>About this {tool.name.toLowerCase()}</h2><p>{tool.description} This free browser-based tool works without an account or installation.</p>{formula&&<><h2 className="subheading">Formula</h2><p className="formula">{formula}</p></>}<h2 className="subheading">Example</h2><p>{example}</p></article>
 <section className="faq" aria-labelledby="faq-heading"><h2 id="faq-heading">Common questions</h2>{tool.faq.map(item=><div className="faq-item" key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}</section>
-related.length>0&&<section className="related" aria-labelledby="related-heading"><h2 id="related-heading">Related {tool.category.toLowerCase()} tools</h2><div className="related-list">{related.map(x=><Link href={`/tools/${x.slug}`} key={x.slug}>{x.name}</Link>)}</div></section>
+{related.length>0&&<section className="related" aria-labelledby="related-heading"><h2 id="related-heading">Related {tool.category.toLowerCase()} tools</h2><div className="related-list">{related.map(x=><Link href={`/tools/${x.slug}`} key={x.slug}>{x.name}</Link>)}</div></section>}
 <footer className="site-footer"><span>Tinker Tools</span><span><Link href="/about">About</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span></footer>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
 </main>;
