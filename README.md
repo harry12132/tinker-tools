@@ -39,3 +39,10 @@ Production verification:
 npm run build
 npm start
 ```
+
+
+## Current site structure
+
+The site currently contains 113 tools across Math, Finance, Date & Time, Converters, Everyday, Text, Developer, and Business categories. Tool pages use static server-rendered SEO content with client-side calculators, canonical URLs, a sitemap, crawlable internal links, structured data, and dedicated About, Privacy, and Terms pages.
+
+Run locally with `npm install` followed by `npm run dev` and open `http://localhost:3000`.
