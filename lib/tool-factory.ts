@@ -13,12 +13,14 @@ export function defineTool(
 ): Tool {
   return {
     slug, name, category, categorySlug, description,
-    seoDescription: description + " Use this free browser-based tool for a quick result.",
+    seoTitle: `${name} | Free Online Calculator`,
+    seoDescription: `${description} Use this free ${name.toLowerCase()} online for a fast result in your browser.`,
     eyebrow: category.toUpperCase(),
     keywords: [name.toLowerCase(), slug.replace(/-/g, " "), "free " + name.toLowerCase()],
     faq: [
       { question: `What does the ${name.toLowerCase()} do?`, answer: description },
-      { question: "How accurate is the result?", answer: "The result follows the standard formula or conversion for the inputs you provide. Check assumptions and units before using it for important decisions." }
+      { question: "How is the result calculated?", answer: "The tool applies the standard formula or conversion for the inputs you provide." },
+      { question: "Is this tool free to use?", answer: "Yes. Tinker Tools is free to use in your browser and does not require an account." }
     ],
     kind,
     fields: fields.map(([key,label,placeholder,type]) => ({key,label,placeholder,type:type ?? "number"}))
