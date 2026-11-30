@@ -1,7 +1,7 @@
 import { defineTool } from "./tool-factory";
 
 const rawTools = [
-  ["json-formatter","JSON formatter","Developer","developer","Format and validate JSON in your browser.","json-format",[["text","JSON","{"name":"Tinker"}","textarea"]]],
+  ["json-formatter","JSON formatter","Developer","developer","Format and validate JSON in your browser.","json-format",[["text","JSON","{\"name\":\"Tinker\"}","textarea"]]],
   ["base64-encoder","Base64 encoder","Developer","developer","Encode text as Base64.","base64-encode",[["text","Text","Hello world","textarea"]]],
   ["base64-decoder","Base64 decoder","Developer","developer","Decode Base64 text back into plain text.","base64-decode",[["text","Base64","SGVsbG8gd29ybGQ=","textarea"]]],
   ["url-encoder","URL encoder","Developer","developer","Percent-encode text for use in a URL.","url-encode",[["text","Text","hello world","textarea"]]],
