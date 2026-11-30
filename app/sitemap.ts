@@ -1,2 +1,2 @@
 import type {MetadataRoute} from "next";import {tools,categories} from "@/lib/tools";
-export default function sitemap():MetadataRoute.Sitemap{const base="https://tinker.tools";return [{url:base,lastModified:new Date()},{url:`${base}/categories`,lastModified:new Date()},...categories.map(c=>({url:`${base}/categories/${c.slug}`,lastModified:new Date()})),...tools.map(t=>({url:`${base}/tools/${t.slug}`,lastModified:new Date()}))]}
+export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_SITE_URL??"http://localhost:3000";return [{url:base,lastModified:new Date()},...categories.map(c=>({url:`${base}/categories/${c.slug}`,lastModified:new Date()})),...tools.map(t=>({url:`${base}/tools/${t.slug}`,lastModified:new Date()}))]}
