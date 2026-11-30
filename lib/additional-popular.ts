@@ -1,6 +1,6 @@
 import { defineTool } from "./tool-factory";
 
-const rawTools = [
+const rawTools: Parameters<typeof defineTool>[] = [
   ["mortgage-calculator","Mortgage calculator","Finance","finance","Estimate monthly mortgage payments, total interest, and total repayment.","mortgage",[["price","Home price","600000","number"],["deposit","Deposit","120000","number"],["rate","Interest rate (%)","5.5","number"],["years","Loan term (years)","30","number"]]],
   ["auto-loan-calculator","Auto loan calculator","Finance","finance","Estimate car loan repayments and total interest.","auto-loan",[["amount","Loan amount","35000","number"],["rate","Interest rate (%)","8","number"],["years","Loan term (years)","5","number"]]],
   ["amortization-calculator","Amortization calculator","Finance","finance","Calculate a loan payment and see how principal and interest are split over time.","amortization",[["amount","Loan amount","300000","number"],["rate","Interest rate (%)","6","number"],["years","Loan term (years)","30","number"]]],
@@ -44,6 +44,6 @@ const rawTools = [
   ["ip-subnet-calculator","IP subnet calculator","Developer","developer","Calculate IPv4 network, broadcast, host range, and host count from an IP address and CIDR prefix.","subnet",[["ip","IPv4 address","192.168.1.10","text"],["prefix","CIDR prefix","24","number"]]],
   ["roman-numeral-converter","Roman numeral converter","Developer","developer","Convert between Roman numerals and ordinary integers.","roman",[["value","Value","2026","text"]]],
   ["binary-calculator","Binary calculator","Developer","developer","Convert decimal integers to binary and back.","binary",[["value","Decimal integer","42","number"]]]
-] as const;
+];
 
 export const tools = rawTools.map(x => defineTool(...x));

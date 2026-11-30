@@ -1,6 +1,6 @@
 import { defineTool } from "./tool-factory";
 
-const rawTools = [
+const rawTools: Parameters<typeof defineTool>[] = [
   ["business-days-calculator","Business days calculator","Date & time","date-time","Count weekdays between two dates.","business-days",[["start","Start date","","date"],["end","End date","","date"]]],
   ["date-add-calculator","Date add calculator","Date & time","date-time","Add a number of days to a date.","date-add",[["date","Start date","","date"],["days","Days","30","number"]]],
   ["date-subtract-calculator","Date subtract calculator","Date & time","date-time","Subtract a number of days from a date.","date-sub",[["date","Start date","","date"],["days","Days","30","number"]]],
@@ -26,6 +26,6 @@ const rawTools = [
   ["force-converter","Force converter","Converters","converters","Convert newtons, kilonewtons, and pound-force.","force",[["value","Force","100","number"],["from","From","N","select"],["to","To","kN","select"]]],
   ["torque-converter","Torque converter","Converters","converters","Convert common torque units.","torque",[["value","Torque","100","number"],["from","From","N·m","select"],["to","To","lb·ft","select"]]],
   ["pace-converter","Pace converter","Converters","converters","Convert running pace between min/km and min/mile.","pace",[["value","Pace (minutes per unit)","5","number"],["from","From","min/km","select"],["to","To","min/mile","select"]]]
-] as const;
+];
 
 export const tools = rawTools.map(x => defineTool(...x));

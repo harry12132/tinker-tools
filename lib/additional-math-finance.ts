@@ -1,6 +1,6 @@
 import { defineTool } from "./tool-factory";
 
-const rawTools = [
+const rawTools: Parameters<typeof defineTool>[] = [
   ["addition-calculator","Addition calculator","Math","math","Add two numbers.","add",[["a","First number","12","number"],["b","Second number","8","number"]]],
   ["subtraction-calculator","Subtraction calculator","Math","math","Subtract one number from another.","sub",[["a","First number","20","number"],["b","Second number","5","number"]]],
   ["multiplication-calculator","Multiplication calculator","Math","math","Multiply two numbers.","multiply",[["a","First number","12","number"],["b","Second number","8","number"]]],
@@ -36,6 +36,6 @@ const rawTools = [
   ["net-profit-calculator","Net profit calculator","Finance","finance","Calculate net profit from revenue and expenses.","net-profit",[["revenue","Revenue","10000","number"],["expenses","Expenses","6500","number"]]],
   ["gross-profit-calculator","Gross profit calculator","Finance","finance","Calculate gross profit from revenue and cost of goods sold.","gross-profit",[["revenue","Revenue","10000","number"],["cogs","Cost of goods sold","6000","number"]]],
   ["price-increase-calculator","Price increase calculator","Finance","finance","Calculate a new price after a percentage increase.","price-increase",[["price","Original price","100","number"],["increase","Increase (%)","15","number"]]]
-] as const;
+];
 
 export const tools = rawTools.map(x => defineTool(...x));

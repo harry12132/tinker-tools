@@ -1,6 +1,6 @@
 import { defineTool } from "./tool-factory";
 
-const rawTools = [
+const rawTools: Parameters<typeof defineTool>[] = [
   ["electricity-cost-calculator","Electricity cost calculator","Everyday","everyday","Estimate electricity cost from power use, hours, and electricity price.","electricity",[["watts","Power (watts)","1000","number"],["hours","Hours used","5","number"],["rate","Price per kWh","0.30","number"]]],
   ["paint-coverage-calculator","Paint coverage calculator","Everyday","everyday","Estimate litres of paint needed for a wall or room.","paint",[["length","Wall length (m)","5","number"],["height","Wall height (m)","2.4","number"],["coverage","Coverage (m²/L)","10","number"],["coats","Coats","2","number"]]],
   ["flooring-calculator","Flooring calculator","Everyday","everyday","Estimate flooring area and material quantity.","flooring",[["length","Room length (m)","5","number"],["width","Room width (m)","4","number"],["waste","Waste (%)","10","number"]]],
@@ -26,6 +26,6 @@ const rawTools = [
   ["sort-lines","Sort lines","Text","text","Sort lines alphabetically.","sort-lines",[["text","Text","Paste lines here","textarea"]]],
   ["text-reverser","Text reverser","Text","text","Reverse a string of text.","reverse-text",[["text","Text","Paste text here","textarea"]]],
   ["text-repeater","Text repeater","Text","text","Repeat a short piece of text a chosen number of times.","repeat-text",[["text","Text","Hello","text"],["count","Repeats","3","number"]]]
-] as const;
+];
 
 export const tools = rawTools.map(x => defineTool(...x));
