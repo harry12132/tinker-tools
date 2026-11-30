@@ -10,9 +10,11 @@ export type Tool = {
   categorySlug: string;
   description: string;
   seoDescription: string;
+  seoTitle: string;
   eyebrow: string;
   keywords: string[];
   faq: { question: string; answer: string }[];
+  formula?: string;
   kind?: string;
   fields?: { key: string; label: string; placeholder: string; type?: string }[];
 };
@@ -33,9 +35,7 @@ const baseTools: Tool[] = [
   { slug:"tip-calculator", name:"Tip calculator", category:"Everyday", categorySlug:"everyday", description:"Calculate a tip, total, and split bill amount.", seoDescription:"Free tip calculator for calculating gratuity, total bill, and the amount each person pays.", eyebrow:"EVERYDAY", keywords:["tip calculator","gratuity calculator","split bill calculator"], faq:[{question:"Can I split the bill?",answer:"Yes. Enter the number of people to calculate the amount each person pays."},{question:"What currency does it use?",answer:"The display uses New Zealand dollars (NZD). The calculation itself is currency-neutral."}] }
 ];
 
-export const tools = [...baseTools, ...mathFinanceTools.map(defineToolProxy), ...dateConverterTools.map(defineToolProxy), ...everydayTextTools.map(defineToolProxy), ...developerBusinessTools.map(defineToolProxy)];
-
-function defineToolProxy(tool: any) { return tool; }
+export const tools = [...baseTools, ...mathFinanceTools, ...dateConverterTools, ...everydayTextTools, ...developerBusinessTools];
 
 export const toolMap = Object.fromEntries(tools.map(tool => [tool.slug, tool]));
 export const categories = [...new Map(tools.map(tool => [tool.categorySlug, {slug:tool.categorySlug,name:tool.category}])).values()];
