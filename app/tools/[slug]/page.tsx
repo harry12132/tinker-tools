@@ -3,6 +3,7 @@ import {useMemo,useState} from "react";
 import {useParams} from "next/navigation";
 import {ToolShell,Field,Result} from "@/components/tool-shell";
 import {toolMap} from "@/lib/tools";
+import {calculateAdditional} from "@/lib/calculate-tool";
 
 const money=(n:number)=>new Intl.NumberFormat("en-NZ",{style:"currency",currency:"NZD",maximumFractionDigits:2}).format(n);
 const num=(n:number)=>new Intl.NumberFormat("en-NZ",{maximumFractionDigits:6}).format(n);
@@ -28,8 +29,9 @@ export default function ToolPage(){
   if(slug==="fuel-cost-calculator"){const distance=n("distance"),eff=n("efficiency"),price=n("fuelPrice");if(![distance,eff,price].every(Number.isFinite)||eff<=0)return null;const litres=distance*eff/100;return{label:"Estimated trip cost",value:money(litres*price),extra:`Fuel used: ${num(litres)} L`}}
   if(slug==="unit-converter"){const category=v("category","length"),from=v("from","metres"),to=v("to","feet"),value=n("value");const u=units[category as keyof typeof units];if(!u||!Number.isFinite(value)||!(from in u)||!(to in u))return null;const factors=u as Record<string,number>;return{label:"Result",value:num(value*factors[from]/factors[to]),extra:to}}
   if(slug==="tip-calculator"){const bill=n("bill"),tip=n("tip"),people=n("people");if(![bill,tip,people].every(Number.isFinite)||people<=0)return null;const t=bill*tip/100,total=bill+t;return{label:"Each person",value:money(total/people),extra:`Tip ${money(t)} · Total ${money(total)}`}}
+  if(tool.kind) return calculateAdditional(tool.kind,v);
   return null;
- },[slug,values]);
+ },[slug,values,tool]);
  const input=(key:string,label:string,placeholder?:string,type="text")=><Field label={label}><input type={type} inputMode={type==="number"?"decimal":undefined} value={v(key)} placeholder={placeholder} onChange={e=>set(key,e.target.value)}/></Field>;
  return <ToolShell title={tool.name} description={tool.description} eyebrow={tool.eyebrow} slug={slug}>
    {slug==="percentage-calculator"&&<div className="field-grid">{input("number","Number","250","number")}{input("percent","Percentage","15","number")}</div>}
@@ -45,10 +47,33 @@ export default function ToolPage(){
    {slug==="fuel-cost-calculator"&&<div className="field-grid">{input("distance","Distance (km)","100","number")}{input("efficiency","Fuel use (L/100 km)","8","number")}</div>}
    {slug==="fuel-cost-calculator"&&input("fuelPrice","Fuel price ($/L)","2.80","number")}
    {slug==="unit-converter"&&<><div className="field-grid"><Field label="Category"><select value={v("category","length")} onChange={e=>set("category",e.target.value)}><option value="length">Length</option><option value="weight">Weight</option><option value="volume">Volume</option></select></Field>{input("value","Value","10","number")}</div><div className="field-grid"><Field label="From"><select value={v("from","metres")} onChange={e=>set("from",e.target.value)}>{Object.keys(units[v("category","length") as keyof typeof units]).map(x=><option key={x}>{x}</option>)}</select></Field><Field label="To"><select value={v("to","feet")} onChange={e=>set("to",e.target.value)}>{Object.keys(units[v("category","length") as keyof typeof units]).map(x=><option key={x}>{x}</option>)}</select></Field></div></>}
-   {slug==="tip-calculator"&&<div className="field-grid">{input("bill","Bill","80","number")}{input("tip","Tip percentage","10","number")}{input("people","People","2","number")}</div>}
+   {slug==="tip-calculator"&&<div className="field-grid">{input("bill","Bill","80","number")}{input("tip","Tip percentage","10","number")}{input("people","People","2","number")}</div>}\n   {tool.kind&&<div className="field-grid">{tool.fields?.map(field=>{const options=optionsFor(tool.kind!,field.key);return <Field label={field.label} key={field.key}>{field.type==="textarea"?<textarea value={v(field.key)} placeholder={field.placeholder} onChange={e=>set(field.key,e.target.value)}/>:field.type==="select"?<select value={v(field.key,field.placeholder)} onChange={e=>set(field.key,e.target.value)}>{options.map(x=><option key={x}>{x}</option>)}</select>:<input type={field.type||"number"} inputMode={field.type==="number"?"decimal":undefined} value={v(field.key)} placeholder={field.placeholder} onChange={e=>set(field.key,e.target.value)}/>}</Field>})}</div>}
    <Result label={result?.label??"Result"} value={result?.value??"—"} emphasis={!!result}/>
    {result?.extra&&<p className="result-note">{result.extra}</p>}
    <div className="faq"><h2>Common questions</h2>{tool.faq.map(item=><div className="faq-item" key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}</div><div className="related"><h2>More {tool.category.toLowerCase()} tools</h2><div className="related-list">{Object.values(toolMap).filter(x=>x.categorySlug===tool.categorySlug&&x.slug!==tool.slug).slice(0,4).map(x=><a href={`/tools/${x.slug}`} key={x.slug}>{x.name}</a>)}</div></div><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":tool.faq.map(item=>({"@type":"Question","name":item.question,"acceptedAnswer":{"@type":"Answer","text":item.answer}}))})}} />
  </ToolShell>;
 }
 const units={length:{metres:1,kilometres:1000,feet:.3048,miles:1609.344,inches:.0254},weight:{grams:1,kilograms:1000,ounces:28.349523125,pounds:453.59237},volume:{millilitres:1,litres:1000,cups:236.5882365,gallons:3785.411784}} as const;
+
+const converterOptions: Record<string,string[]> = {
+ temperature:["Celsius","Fahrenheit","Kelvin"],
+ speed:["m/s","km/h","mph","knots"],
+ "area-convert":["square metres","square feet","square yards","acres"],
+ energy:["joules","kilojoules","calories","kilocalories","watt-hours"],
+ "power-convert":["watts","kilowatts","megawatts","horsepower"],
+ pressure:["Pa","kPa","bar","psi","atm"],
+ "data-storage":["B","KB","MB","GB","TB"],
+ "data-rate":["bps","Kbps","Mbps","Gbps","B/s","KB/s","MB/s"],
+ cooking:["millilitres","litres","cups","tablespoons","teaspoons","fluid ounces"],
+ "time-units":["seconds","minutes","hours","days","weeks"],
+ frequency:["Hz","kHz","MHz","GHz"],
+ angle:["degrees","radians","gradians"],
+ force:["N","kN","lbf"],
+ torque:["N·m","lb·ft"],
+ pace:["min/km","min/mile"]
+};
+function optionsFor(kind:string,key:string):string[] {
+ if(kind==="case-convert"&&key==="case") return ["UPPER","LOWER","TITLE"];
+ if(converterOptions[kind]&&(key==="from"||key==="to")) return converterOptions[kind];
+ return [];
+}
