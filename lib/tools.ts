@@ -1,4 +1,4 @@
-import { additionalTools as mathFinanceTools } from "./additional-math-finance";
+import { tools as mathFinanceTools } from "./additional-math-finance";
 import { tools as dateConverterTools } from "./additional-date-converters";
 import { tools as everydayTextTools } from "./additional-everyday-text";
 import { tools as developerBusinessTools } from "./additional-developer-business";
