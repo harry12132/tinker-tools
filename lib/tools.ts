@@ -1,3 +1,8 @@
+import { additionalTools as mathFinanceTools } from "./additional-math-finance";
+import { tools as dateConverterTools } from "./additional-date-converters";
+import { tools as everydayTextTools } from "./additional-everyday-text";
+import { tools as developerBusinessTools } from "./additional-developer-business";
+
 export type Tool = {
   slug: string;
   name: string;
@@ -8,9 +13,11 @@ export type Tool = {
   eyebrow: string;
   keywords: string[];
   faq: { question: string; answer: string }[];
+  kind?: string;
+  fields?: { key: string; label: string; placeholder: string; type?: string }[];
 };
 
-export const tools: Tool[] = [
+const baseTools: Tool[] = [
   { slug:"percentage-calculator", name:"Percentage calculator", category:"Math", categorySlug:"math", description:"Find a percentage of a number quickly.", seoDescription:"Free percentage calculator for finding percentages, percentage increases, decreases, and simple percentage amounts.", eyebrow:"CALCULATOR", keywords:["percentage calculator","percent calculator","calculate percentage"], faq:[{question:"How do I calculate a percentage?",answer:"Multiply the number by the percentage and divide by 100. For example, 15% of 200 is 30."},{question:"Can this calculate percentages above 100%?",answer:"Yes. Enter any percentage value, including values greater than 100."}] },
   { slug:"percentage-change", name:"Percentage change calculator", category:"Math", categorySlug:"math", description:"Calculate the percentage increase or decrease between two numbers.", seoDescription:"Calculate percentage change between an original and new value. Useful for price changes, growth, reductions, and comparisons.", eyebrow:"CALCULATOR", keywords:["percentage change calculator","percent change calculator","percentage increase calculator"], faq:[{question:"What is percentage change?",answer:"Percentage change compares the difference between an original value and a new value with the original value."},{question:"What does a negative result mean?",answer:"A negative percentage change means the new value is lower than the original value."}] },
   { slug:"average-calculator", name:"Average calculator", category:"Math", categorySlug:"math", description:"Find the mean of a list of numbers.", seoDescription:"Free average calculator. Enter numbers separated by commas to calculate the arithmetic mean.", eyebrow:"CALCULATOR", keywords:["average calculator","mean calculator","calculate average"], faq:[{question:"How is an average calculated?",answer:"Add all the values together and divide the total by the number of values."},{question:"Can I enter decimals?",answer:"Yes. The calculator accepts whole numbers and decimal values."}] },
@@ -25,6 +32,10 @@ export const tools: Tool[] = [
   { slug:"unit-converter", name:"Unit converter", category:"Converters", categorySlug:"converters", description:"Convert common length, weight, and volume units.", seoDescription:"Free unit converter for common length, weight, and volume measurements.", eyebrow:"CONVERTER", keywords:["unit converter","measurement converter","length converter"], faq:[{question:"Which units can I convert?",answer:"The current converter supports common length, weight, and volume units."},{question:"Does it work on mobile?",answer:"Yes. The converter is designed to work in a browser on phones, tablets, and computers."}] },
   { slug:"tip-calculator", name:"Tip calculator", category:"Everyday", categorySlug:"everyday", description:"Calculate a tip, total, and split bill amount.", seoDescription:"Free tip calculator for calculating gratuity, total bill, and the amount each person pays.", eyebrow:"EVERYDAY", keywords:["tip calculator","gratuity calculator","split bill calculator"], faq:[{question:"Can I split the bill?",answer:"Yes. Enter the number of people to calculate the amount each person pays."},{question:"What currency does it use?",answer:"The display uses New Zealand dollars (NZD). The calculation itself is currency-neutral."}] }
 ];
+
+export const tools = [...baseTools, ...mathFinanceTools.map(defineToolProxy), ...dateConverterTools.map(defineToolProxy), ...everydayTextTools.map(defineToolProxy), ...developerBusinessTools.map(defineToolProxy)];
+
+function defineToolProxy(tool: any) { return tool; }
 
 export const toolMap = Object.fromEntries(tools.map(tool => [tool.slug, tool]));
 export const categories = [...new Map(tools.map(tool => [tool.categorySlug, {slug:tool.categorySlug,name:tool.category}])).values()];
