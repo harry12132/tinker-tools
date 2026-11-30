@@ -16,5 +16,5 @@ export function Field({label,children}:{label:string;children:ReactNode}) {
   return <label className="field"><span>{label}</span>{children}</label>
 }
 export function Result({label,value,emphasis=false}:{label:string;value:string;emphasis?:boolean}) {
-  return <div className={emphasis?"result result-emphasis":"result"}><span>{label}</span><strong>{value}</strong></div>
+  return <div className={emphasis?"result result-emphasis":"result"}><span>{label}</span><strong>{value.replaceAll("\\n","\n")}</strong></div>
 }
