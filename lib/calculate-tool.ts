@@ -106,7 +106,7 @@ export function calculateAdditional(kind:string, v:(k:string)=>string):CalcResul
   if(kind==="url-encode")return{label:"Encoded URL",value:encodeURIComponent(text)};
   if(kind==="url-decode"){try{return{label:"Decoded URL",value:decodeURIComponent(text)}}catch{return{label:"Invalid URL encoding",value:"Check input"}}}
   if(kind==="html-escape")return{label:"Escaped HTML",value:text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")};
-  if(kind==="html-unescape"){const el=document.createElement("textarea");el.innerHTML=text;return{label:"Unescaped HTML",value:el.value};}
+  if(kind==="html-unescape"){if(typeof document==="undefined")return{label:"Unescaped HTML",value:text};const el=document.createElement("textarea");el.innerHTML=text;return{label:"Unescaped HTML",value:el.value};}
   if(kind==="regex"){try{const re=new RegExp(v("pattern"));return{label:"Match",value:re.test(text)?"Match found":"No match"}}catch{return{label:"Invalid regex",value:"Check pattern"}}}
   if(kind==="unix-to-date"){const ts=n(v,"timestamp");if(!valid(ts))return null;return{label:"Date",value:new Date(ts*1000).toLocaleString("en-NZ")};}
   if(kind==="hex-color"){const hex=v("hex").replace("#","");if(!/^[0-9a-fA-F]{6}$/.test(hex))return null;return{label:"RGB",value:`rgb(${parseInt(hex.slice(0,2),16)}, ${parseInt(hex.slice(2,4),16)}, ${parseInt(hex.slice(4,6),16)})`};}
