@@ -10,7 +10,7 @@ export type Tool = {
   categorySlug: string;
   description: string;
   seoDescription: string;
-  seoTitle: string;
+  seoTitle?: string;
   eyebrow: string;
   keywords: string[];
   faq: { question: string; answer: string }[];
