@@ -24,7 +24,7 @@ const baseFormula:Record<string,string>={
 
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
 const {slug}=await params;const tool=toolMap[slug];if(!tool)return{};
-return{title:tool.seoTitle??`${tool.name} | Tinker Tools`,description:tool.seoDescription,keywords:tool.keywords,alternates:{canonical:`/tools/${tool.slug}`},openGraph:{title:tool.seoTitle??tool.name,description:tool.seoDescription,type:"website"}};
+return{title:tool.seoTitle??`Free ${tool.name} | Tinker Tools`,description:tool.seoDescription,keywords:tool.keywords,alternates:{canonical:`/tools/${tool.slug}`},openGraph:{title:tool.seoTitle??`Free ${tool.name} | Tinker Tools`,description:tool.seoDescription,type:"website"}};
 }
 
 export default async function ToolPage({params}:{params:Promise<{slug:string}>}){
