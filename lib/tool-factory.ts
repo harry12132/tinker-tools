@@ -13,8 +13,8 @@ export function defineTool(
 ): Tool {
   return {
     slug, name, category, categorySlug, description,
-    seoTitle: `${name} | Free Online Calculator`,
-    seoDescription: `${description} Use this free ${name.toLowerCase()} online for a fast result in your browser.`,
+    seoTitle: name,
+    seoDescription: `${description} Use this free ${name.toLowerCase()} online for a fast browser-based result.`,
     eyebrow: category.toUpperCase(),
     keywords: [name.toLowerCase(), slug.replace(/-/g, " "), "free " + name.toLowerCase()],
     faq: [
