@@ -13,8 +13,8 @@ export function defineTool(
 ): Tool {
   return {
     slug, name, category, categorySlug, description,
-    seoTitle: name,
-    seoDescription: `${description} Use this free ${name.toLowerCase()} online for a fast browser-based result.`,
+    seoTitle: `Free ${name} | Tinker Tools`,
+    seoDescription: `Free online ${name.toLowerCase()}. ${description} Get a fast result in your browser with no account or installation required.`,
     eyebrow: category.toUpperCase(),
     keywords: [name.toLowerCase(), slug.replace(/-/g, " "), "free " + name.toLowerCase()],
     faq: [
