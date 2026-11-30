@@ -48,7 +48,7 @@ export default function ToolPage(){
    {slug==="tip-calculator"&&<div className="field-grid">{input("bill","Bill","80","number")}{input("tip","Tip percentage","10","number")}{input("people","People","2","number")}</div>}
    <Result label={result?.label??"Result"} value={result?.value??"—"} emphasis={!!result}/>
    {result?.extra&&<p className="result-note">{result.extra}</p>}
-   <div className="faq"><h2>Common questions</h2>{tool.faq.map(item=><div className="faq-item" key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}</div>
+   <div className="faq"><h2>Common questions</h2>{tool.faq.map(item=><div className="faq-item" key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}</div><div className="related"><h2>More {tool.category.toLowerCase()} tools</h2><div className="related-list">{Object.values(toolMap).filter(x=>x.categorySlug===tool.categorySlug&&x.slug!==tool.slug).slice(0,4).map(x=><a href={`/tools/${x.slug}`} key={x.slug}>{x.name}</a>)}</div></div><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":tool.faq.map(item=>({"@type":"Question","name":item.question,"acceptedAnswer":{"@type":"Answer","text":item.answer}}))})}} />
  </ToolShell>;
 }
 const units={length:{metres:1,kilometres:1000,feet:.3048,miles:1609.344,inches:.0254},weight:{grams:1,kilograms:1000,ounces:28.349523125,pounds:453.59237},volume:{millilitres:1,litres:1000,cups:236.5882365,gallons:3785.411784}} as const;
