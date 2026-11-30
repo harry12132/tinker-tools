@@ -1,6 +1,6 @@
 import { defineTool } from "./tool-factory";
 
-export const tools = [
+const rawTools = [
   ["json-formatter","JSON formatter","Developer","developer","Format and validate JSON in your browser.","json-format",[["text","JSON","{"name":"Tinker"}","textarea"]]],
   ["base64-encoder","Base64 encoder","Developer","developer","Encode text as Base64.","base64-encode",[["text","Text","Hello world","textarea"]]],
   ["base64-decoder","Base64 decoder","Developer","developer","Decode Base64 text back into plain text.","base64-decode",[["text","Base64","SGVsbG8gd29ybGQ=","textarea"]]],
@@ -17,3 +17,5 @@ export const tools = [
   ["conversion-rate-calculator","Conversion rate calculator","Business","business","Calculate conversion rate from visitors and conversions.","conversion-rate",[["visitors","Visitors","1000","number"],["conversions","Conversions","75","number"]]],
   ["commission-split-calculator","Commission split calculator","Business","business","Split a commission amount between two parties.","commission-split",[["commission","Commission","5000","number"],["share","First share (%)","60","number"]]]
 ] as const;
+
+export const tools = rawTools.map(x => defineTool(...x));
