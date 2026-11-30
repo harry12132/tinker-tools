@@ -1,24 +1,28 @@
 import type { MetadataRoute } from "next";
-import { tools, categories } from "@/lib/tools";
+import { categories, tools } from "@/lib/tools";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const base =
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://tinker-tools-dev.web.app";
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tinker-tools-dev.web.app"
+).replace(/\/$/, "");
 
-  return [
-    { url: base, lastModified: new Date() },
-    { url: `${base}/about`, lastModified: new Date() },
-    { url: `${base}/privacy`, lastModified: new Date() },
-    { url: `${base}/terms`, lastModified: new Date() },
-    ...categories.map((category) => ({
-      url: `${base}/categories/${category.slug}`,
-      lastModified: new Date(),
-    })),
-    ...tools.map((tool) => ({
-      url: `${base}/tools/${tool.slug}`,
-      lastModified: new Date(),
-    })),
+export default function sitemap(): MetadataRoute.Sitemap {
+  const staticPages: MetadataRoute.Sitemap = [
+    { url: siteUrl },
+    { url: `${siteUrl}/categories` },
+    { url: `${siteUrl}/about` },
+    { url: `${siteUrl}/privacy` },
+    { url: `${siteUrl}/terms` },
   ];
+
+  const categoryPages: MetadataRoute.Sitemap = categories.map((category) => ({
+    url: `${siteUrl}/categories/${category.slug}`,
+  }));
+
+  const toolPages: MetadataRoute.Sitemap = tools.map((tool) => ({
+    url: `${siteUrl}/tools/${tool.slug}`,
+  }));
+
+  return [...staticPages, ...categoryPages, ...toolPages];
 }
