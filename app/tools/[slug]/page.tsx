@@ -9,7 +9,7 @@ const num=(n:number)=>new Intl.NumberFormat("en-NZ",{maximumFractionDigits:6}).f
 const gcd=(a:number,b:number):number=>b?gcd(b,a%b):Math.abs(a);
 
 export default function ToolPage(){
- const {slug}=useParams<{slug:string}>(); const tool=toolMap[slug]; if(!tool)return null;
+ const {slug}=useParams<{slug:string}>(); const tool=toolMap[slug as keyof typeof toolMap]; if(!tool)return null;
  const [values,setValues]=useState<Record<string,string>>({});
  const set=(key:string,value:string)=>setValues(v=>({...v,[key]:value}));
  const v=(key:string, fallback="")=>values[key]??fallback;
@@ -26,7 +26,7 @@ export default function ToolPage(){
   if(slug==="date-difference-calculator"){const a=new Date(v("start")+"T00:00:00"),b=new Date(v("end")+"T00:00:00");if(Number.isNaN(a.getTime())||Number.isNaN(b.getTime()))return null;return{label:"Days between dates",value:num(Math.abs(Math.round((b.getTime()-a.getTime())/86400000)))}}
   if(slug==="time-duration-calculator"){const a=v("start"),b=v("end");if(!a||!b)return null;let start=a.split(":").map(Number),end=b.split(":").map(Number);let s=start[0]*60+start[1],e=end[0]*60+end[1];if(e<s)e+=1440;return{label:"Duration",value:`${Math.floor((e-s)/60)}h ${(e-s)%60}m`}}
   if(slug==="fuel-cost-calculator"){const distance=n("distance"),eff=n("efficiency"),price=n("fuelPrice");if(![distance,eff,price].every(Number.isFinite)||eff<=0)return null;const litres=distance*eff/100;return{label:"Estimated trip cost",value:money(litres*price),extra:`Fuel used: ${num(litres)} L`}}
-  if(slug==="unit-converter"){const category=v("category","length"),from=v("from","metres"),to=v("to","feet"),value=n("value");const u=units[category as keyof typeof units];if(!u||!Number.isFinite(value))return null;return{label:"Result",value:num(value*u[from]/u[to]),extra:to}}
+  if(slug==="unit-converter"){const category=v("category","length"),from=v("from","metres"),to=v("to","feet"),value=n("value");const u=units[category as keyof typeof units];if(!u||!Number.isFinite(value)||!(from in u)||!(to in u))return null;const factors=u as Record<string,number>;return{label:"Result",value:num(value*factors[from]/factors[to]),extra:to}}
   if(slug==="tip-calculator"){const bill=n("bill"),tip=n("tip"),people=n("people");if(![bill,tip,people].every(Number.isFinite)||people<=0)return null;const t=bill*tip/100,total=bill+t;return{label:"Each person",value:money(total/people),extra:`Tip ${money(t)} · Total ${money(total)}`}}
   return null;
  },[slug,values]);
